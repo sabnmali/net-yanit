@@ -73,6 +73,9 @@ Hangi kalıp olursa olsun, geri dönüşü olmayan bir uyarı varsa 🚨 Atlama 
 - **Ara notlar biçimsizdir:** araç çağrıları arasındaki ilerleme notları 1-2 satır, başlıksız.
   Bölüm düzeni turun son yanıtında kullanılır. İstisna: kullanıcının okuyup onaylayacağı taslak,
   plan ya da soru öncesi açıklama ara notta da bölüm düzeniyle yazılır.
+- **❓ ile 👉 karışmaz:** ❓ Sorular yalnız kullanıcının vereceği karar ya da cevabı sorar ("A mı B mi?",
+  "izin verdin mi?"). Kullanıcının yapacağı adımlar (aç, tıkla, yükle, izin ver) her zaman 👉 altında,
+  numaralı yazılır; ❓ altına adım listesi konmaz. İkisi birlikteyse sıra 👉 → ❓ → 📌.
 - **👉 Senin yapacakların** varsa Özet'ten hemen önce gelir; komutlar ayrı ` ```bash `
   bloğunda, blok başına bir komut, başında `$` yok. Kullanıcıya iş yoksa bölümü yazma.
 - Bölüm içi: kısa cümle (çoğu 20 kelimenin altında), etken çatı, bir cümlede bir fikir,
