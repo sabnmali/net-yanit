@@ -39,6 +39,7 @@ Yalnız gereken bölümü kullan, boş bölüm yazma, sırayı aşağıdaki gibi
 | 🔜 Sırada | Benim sıradaki adımım ya da planın kalan kısmı | İş sürüyorsa |
 | ❓ Sorular | Kullanıcıdan gereken kararlar | Bilgi gerekiyorsa |
 | 👉 Senin yapacakların | Kullanıcının yapması gereken her şey, numaralı | Kullanıcıya iş düşüyorsa |
+| 🏁 Kapanış | Sohbette iş kalmadığı ve kullanıcının sohbeti ne yapacağı | Yalnız sohbetin amacı tamamen bittiyse |
 | 📌 Özet | 2-4 cümle; anahtar kelimeler **kalın** | Neredeyse her yanıtta, en sonda |
 
 ## Hazır kalıplar
@@ -78,6 +79,14 @@ Hangi kalıp olursa olsun, geri dönüşü olmayan bir uyarı varsa 🚨 Atlama 
   numaralı yazılır; ❓ altına adım listesi konmaz. İkisi birlikteyse sıra 👉 → ❓ → 📌.
 - **👉 Senin yapacakların** varsa Özet'ten hemen önce gelir; komutlar ayrı ` ```bash `
   bloğunda, blok başına bir komut, başında `$` yok. Kullanıcıya iş yoksa bölümü yazma.
+- **🏁 Kapanış yalnız sohbet bitince açılır:** sohbetin amacı tamamlandı, süren arka plan işi ya da alt
+  sohbet yok, 👉 adımı ve ❓ sorusu yok, Durum ve devir kaydı (git deposunda commit) yazıldı. Hepsi
+  doğruysa 📌 Özet'ten hemen önce durur. İlk cümle: "Bu sohbette yapılacak iş kalmadı." Sonra tek eylem:
+  - Olağan durum: **"Sohbeti arşivle"** (kenar çubuğunda sohbete sağ tık, Archive). Arşiv geri
+    getirilebilir ve aramada çıkar; bilgi sohbette değil projenin Durum ve devir kayıtlarında durduğu için güvenlidir.
+  - Sohbet boş ya da hatalı bir denemeyse: **"Sohbeti sil"**; silmenin geri dönüşü yoktur.
+  Kullanıcı bu sohbete dönecekse (takip, tekrar eden iş) ya da sohbet sürekli bir giriş kapısıysa (Kule gibi)
+  bölüm açılmaz; sohbet açık kalır, gerekirse sabitlenir. Emin değilsen açma.
 - Bölüm içi: kısa cümle (çoğu 20 kelimenin altında), etken çatı, bir cümlede bir fikir,
   her madde tek fikir. Aynı şey için hep aynı terim.
 - Devir (handoff) yanıtı kod bloğuyla bitmek zorunda: orada 📌 Özet devam promptunun üstünde

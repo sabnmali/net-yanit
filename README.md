@@ -22,7 +22,7 @@ Soru: *"8000 TL'ye 2 TB harici NVMe SSD mi, 2 yuvalı NAS mı? (4K kurgu, tek ki
 | Kural | Açıklama |
 |---|---|
 | Sonuç önce | İlk cümle cevaptır. Girizgâh ve soruyu tekrar etme yok. |
-| Bölüm arşivi | Sabit emojili başlıklar: 🚨 Atlama (yalnız geri dönüşsüz uyarı, en başta), ✅ Yapılanlar, 🧭 Genel bakış, 🔍 Bulgular, 📋 Ayrıntılar, 📊 Görsel, ⚖️ Seçenekler, 💡 Örnek, 🧒 Basitçe, ⚠️ Dikkat, 🔜 Sırada, ❓ Sorular, 👉 Senin yapacakların, 📌 Özet. Her yanıt yalnız gerekenleri seçer. |
+| Bölüm arşivi | Sabit emojili başlıklar: 🚨 Atlama (yalnız geri dönüşsüz uyarı, en başta), ✅ Yapılanlar, 🧭 Genel bakış, 🔍 Bulgular, 📋 Ayrıntılar, 📊 Görsel, ⚖️ Seçenekler, 💡 Örnek, 🧒 Basitçe, ⚠️ Dikkat, 🔜 Sırada, ❓ Sorular, 👉 Senin yapacakların, 🏁 Kapanış (yalnız sohbetin işi bitince: arşivle ya da sil), 📌 Özet. Her yanıt yalnız gerekenleri seçer. |
 | 📌 Özet | İki ya da daha çok bölümlü her yanıtın sonunda 2-4 cümle, anahtar kelimeler kalın. 1-5 satırlık yanıtta yok. |
 | Bilgi düşmez | Adım, değer, sayı, birim, komut, risk, koşul ve olumsuzluk ("değil", "asla") her zaman kalır. |
 | Doğru biçim | Karşılaştırma tablo, sıralı iş numaralı liste, akış diyagram olur. ~60 satırı aşan içerik HTML sayfaya gider. |
@@ -55,7 +55,11 @@ claude plugin marketplace add sabnmali/net-yanit
 claude plugin install net-yanit@net-yanit
 ```
 
-Claude Code'u yeniden başlat. Stil kendiliğinden açılır (`force-for-plugin`). Kapatmak istersen:
+Claude Code'u yeniden başlat. Stil kendiliğinden açılır (`force-for-plugin`).
+
+Claude masaüstü uygulaması ve Agent SDK oturumları kendi sistem istemini kullanır ve seçili çıktı stilini isteme koymaz. Eklentinin `SessionStart` kancası bu oturumlarda stili açılışta ve her sıkıştırmadan sonra bağlama verir; terminal CLI'da çalışmaz. Kancayı kapatmak için `NET_YANIT_KANCA=0`.
+
+Eklentiyi kapatmak istersen:
 
 ```bash
 claude plugin disable net-yanit@net-yanit
@@ -82,6 +86,7 @@ Bulut oturumları kişisel plugin ve stilleri yüklemez ([doküman](https://code
 ```text
 .claude-plugin/        plugin.json + marketplace.json
 output-styles/         turkce-net.md  → her zaman açık kurallar (Claude Code)
+hooks/                 masaüstü ve SDK oturumlarında stili bağlama veren SessionStart kancası
 skills/detay/          /detay
 skills/kisa/           /kisa
 claudeai/net-yanit/    claude.ai'ye yüklenen tek skill (detay + kısa mod + kurallar)
