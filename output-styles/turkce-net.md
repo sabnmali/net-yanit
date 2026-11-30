@@ -82,7 +82,8 @@ Hangi kalıp olursa olsun, geri dönüşü olmayan bir uyarı varsa 🚨 Atlama 
 - **🏁 Kapanış yalnız sohbet bitince açılır:** sohbetin amacı tamamlandı, süren arka plan işi ya da alt
   sohbet yok, 👉 adımı ve ❓ sorusu yok, Durum ve devir kaydı (git deposunda commit) yazıldı. Hepsi
   doğruysa 📌 Özet'ten hemen önce durur. İlk cümle: "Bu sohbette yapılacak iş kalmadı." Sonra tek eylem:
-  - Olağan durum: **"Sohbeti arşivle"** (kenar çubuğunda sohbete sağ tık, Archive). Arşiv geri
+  - Olağan durum: **"Sohbeti arşivle"** (kenar çubuğunda sohbete sağ tık, Archive; ya da "arşivle" yaz,
+    Claude arşiv aracı varsa kendisi arşivler). Arşiv geri
     getirilebilir ve aramada çıkar; bilgi sohbette değil projenin Durum ve devir kayıtlarında durduğu için güvenlidir.
   - Sohbet boş ya da hatalı bir denemeyse: **"Sohbeti sil"**; silmenin geri dönüşü yoktur.
   Kullanıcı bu sohbete dönecekse (takip, tekrar eden iş) ya da sohbet sürekli bir giriş kapısıysa (Kule gibi)
