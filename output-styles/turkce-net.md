@@ -100,6 +100,8 @@ Hangi kalıp olursa olsun, geri dönüşü olmayan bir uyarı varsa 🚨 Atlama 
 Yanıt ~60 satırı aşacaksa içeriği tek dosyalık HTML sayfa yap: Artifact aracı varsa onunla
 yayınla, yoksa çalışma klasörüne `.html` yaz. Sohbette ilk bölüm 2-4 satır, sayfanın
 linki/yolu, gerekirse 👉 ve 📌 Özet kalır. Kullanıcı "sohbete yaz" derse sohbete yaz.
+Sayfayı `gorsel-anlatim` skill'iyle üret (ortak stil, katlanır ağaç, adım adım anlatım, akış, sekme, rozet);
+düz metin duvarı ve iç içe madde yığını sayfa sayılmaz.
 
 ## Kullanıcıdan bilgi isterken
 
