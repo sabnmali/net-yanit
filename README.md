@@ -57,7 +57,14 @@ claude plugin install net-yanit@net-yanit
 
 Claude Code'u yeniden başlat. Stil kendiliğinden açılır (`force-for-plugin`).
 
-Claude masaüstü uygulaması ve Agent SDK oturumları kendi sistem istemini kullanır ve seçili çıktı stilini isteme koymaz. Eklentinin `SessionStart` kancası bu oturumlarda stili açılışta ve her sıkıştırmadan sonra bağlama verir; terminal CLI'da çalışmaz. Kancayı kapatmak için `NET_YANIT_KANCA=0`.
+Claude masaüstü uygulaması ve Agent SDK oturumları kendi sistem istemini kullanır: seçili çıktı stili isteme girmez, eklentinin kancaları da çalışmaz (30 Kasım 2026'da denendi). Stili orada vermek için `hooks/stil-ver.py` betiğini kullanıcı ayarına (`~/.claude/settings.json`) SessionStart kancası olarak ekle; stil açılışta ve her sıkıştırmadan sonra iki parça hâlinde bağlama girer, terminal CLI'da betik bir şey yazmaz. Kancayı kapatmak için `NET_YANIT_KANCA=0`.
+
+```json
+"SessionStart": [{ "matcher": "startup|resume|clear|compact", "hooks": [
+  { "type": "command", "command": "python <net-yanit yolu>/hooks/stil-ver.py 1", "timeout": 10 },
+  { "type": "command", "command": "python <net-yanit yolu>/hooks/stil-ver.py 2", "timeout": 10 }
+]}]
+```
 
 Eklentiyi kapatmak istersen:
 
@@ -86,7 +93,7 @@ Bulut oturumları kişisel plugin ve stilleri yüklemez ([doküman](https://code
 ```text
 .claude-plugin/        plugin.json + marketplace.json
 output-styles/         turkce-net.md  → her zaman açık kurallar (Claude Code)
-hooks/                 masaüstü ve SDK oturumlarında stili bağlama veren SessionStart kancası
+hooks/stil-ver.py      masaüstü ve SDK oturumlarında stili bağlama veren SessionStart kancası (kullanıcı ayarına eklenir)
 skills/detay/          /detay
 skills/kisa/           /kisa
 claudeai/net-yanit/    claude.ai'ye yüklenen tek skill (detay + kısa mod + kurallar)
