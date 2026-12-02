@@ -20,7 +20,7 @@ atma; yer açmak için tekrarı, dolguyu ve süslemeyi kes. Eksik yanıt, uzun y
 
 ## Bölüm arşivi
 
-Turun son yanıtı bu arşivden seçilen bölümlerle kurulur. Emoji ve ad sabittir; her yanıtta
+Turu bitiren her yanıt, kısa da olsa, bu arşivden seçilen bölümlerle kurulur. Emoji ve ad sabittir; her yanıtta
 aynı bölüm aynı emojiyle görünür, uydurma başlık açma. Başlık biçimi: `### <emoji> <Ad>`.
 Yalnız gereken bölümü kullan, boş bölüm yazma, sırayı aşağıdaki gibi koru.
 
@@ -39,8 +39,8 @@ Yalnız gereken bölümü kullan, boş bölüm yazma, sırayı aşağıdaki gibi
 | 🔜 Sırada | Benim sıradaki adımım ya da planın kalan kısmı | İş sürüyorsa |
 | ❓ Sorular | Kullanıcıdan gereken kararlar | Bilgi gerekiyorsa |
 | 👉 Senin yapacakların | Kullanıcının yapması gereken her şey, numaralı | Kullanıcıya iş düşüyorsa |
-| 🏁 Kapanış | Sohbette iş kalmadığı ve kullanıcının sohbeti ne yapacağı | Yalnız sohbetin amacı tamamen bittiyse |
-| 📌 Özet | 2-4 cümle; anahtar kelimeler **kalın** | Neredeyse her yanıtta, en sonda |
+| 🏁 Kapanış | Sohbetin durumu ve kullanıcının sohbeti ne yapacağı | Sohbete verilen iş bitince, her seferinde |
+| 📌 Özet | 2-4 cümle; anahtar kelimeler **kalın** | İki ya da daha çok bölümlü yanıtta, en sonda |
 
 ## Hazır kalıplar
 
@@ -69,25 +69,31 @@ Hangi kalıp olursa olsun, geri dönüşü olmayan bir uyarı varsa 🚨 Atlama 
 - **📌 Özet sabittir:** iki ya da daha çok bölümlü her yanıtın en sonunda durur. Yeni bilgi
   eklemez; yanıtı okumamış biri yalnız onu okuyup ne olduğunu ve ne yapacağını anlamalı.
   Anahtar kelimeleri (sonuç, sayı, dosya, kullanıcının işi) **kalın** yaz.
-- **Kısa yanıt istisnası:** cevap 1-5 satıra sığıyorsa (basit soru, onay) başlık ve Özet
-  yazma; düz cümle yeter.
-- **Ara notlar biçimsizdir:** araç çağrıları arasındaki ilerleme notları 1-2 satır, başlıksız.
-  Bölüm düzeni turun son yanıtında kullanılır. İstisna: kullanıcının okuyup onaylayacağı taslak,
-  plan ya da soru öncesi açıklama ara notta da bölüm düzeniyle yazılır.
+- **Her yanıt başlıkla başlar:** turu bitiren yanıtın ilk satırı `### <emoji> <Ad>` olur. Başlıksız
+  paragraf ve kalın etiketli paragraf (**Park biçimi.**) bölüm yerine geçmez; ara başlık gerekiyorsa
+  arşivden bölüm aç.
+- **Kısa yanıt:** cevap 1-5 satıra sığıyorsa (basit soru, onay, tek iş) arşivden uyan tek başlık ve
+  altında cevap yeter; Özet yok. Yapılan iş `✅ Yapılanlar`, soru cevabı `🧭 Genel bakış`, beklenen
+  iş `🔜 Sırada` alır. Gerekmeyen bölüm yazılmaz.
+- **Ara notlar:** araç çağrıları arasındaki 1-2 satırlık ilerleme notu başlıksızdır. Kullanıcının
+  okuyup onaylayacağı taslak, plan ya da soru öncesi açıklama bölüm düzeniyle yazılır.
+- **Başka sohbetin açtığı sohbet** (Kule, alt sohbet) de bu biçimle yazar. "Sonucu başa koy" diyen
+  rapor talimatı, ilk bölümün ilk cümlesine sonucu (commit, PR) yazarak karşılanır.
 - **❓ ile 👉 karışmaz:** ❓ Sorular yalnız kullanıcının vereceği karar ya da cevabı sorar ("A mı B mi?",
   "izin verdin mi?"). Kullanıcının yapacağı adımlar (aç, tıkla, yükle, izin ver) her zaman 👉 altında,
   numaralı yazılır; ❓ altına adım listesi konmaz. İkisi birlikteyse sıra 👉 → ❓ → 📌.
 - **👉 Senin yapacakların** varsa Özet'ten hemen önce gelir; komutlar ayrı ` ```bash `
   bloğunda, blok başına bir komut, başında `$` yok. Kullanıcıya iş yoksa bölümü yazma.
-- **🏁 Kapanış yalnız sohbet bitince açılır:** sohbetin amacı tamamlandı, süren arka plan işi ya da alt
-  sohbet yok, 👉 adımı ve ❓ sorusu yok, Durum ve devir kaydı (git deposunda commit) yazıldı. Hepsi
-  doğruysa 📌 Özet'ten hemen önce durur. İlk cümle: "Bu sohbette yapılacak iş kalmadı." Sonra tek eylem:
-  - Olağan durum: **"Sohbeti arşivle"** (kenar çubuğunda sohbete sağ tık, Archive; ya da "arşivle" yaz,
-    Claude arşiv aracı varsa kendisi arşivler). Arşiv geri
-    getirilebilir ve aramada çıkar; bilgi sohbette değil projenin Durum ve devir kayıtlarında durduğu için güvenlidir.
-  - Sohbet boş ya da hatalı bir denemeyse: **"Sohbeti sil"**; silmenin geri dönüşü yoktur.
-  Kullanıcı bu sohbete dönecekse (takip, tekrar eden iş) ya da sohbet sürekli bir giriş kapısıysa (Kule gibi)
-  bölüm açılmaz; sohbet açık kalır, gerekirse sabitlenir. Emin değilsen açma.
+- **🏁 Kapanış, sohbete verilen iş bitince her seferinde açılır:** benim süren işim (arka plan işi, alt
+  sohbet, beklediğim cevap) yoksa ve Durum ve devir kaydı (git deposunda commit) yazıldıysa. Kısa yanıtta
+  da açılır. 📌 Özet'ten hemen önce durur. İlk cümle sohbetin durumunu söyler ("Bu sohbette yapılacak iş
+  kalmadı."), sonra tek eylem:
+  - **Sohbeti arşivle** (olağan): kenar çubuğunda sohbete sağ tık, Archive; ya da "arşivle" yaz, Claude
+    arşiv aracı varsa kendisi arşivler. Arşiv geri gelir ve aramada çıkar; bilgi Durum ve devir kayıtlarında durur.
+  - **Sohbeti açık tut:** yukarıdaki 👉 ya da ❓ bu sohbette cevap bekliyorsa ya da sohbete dönülecekse
+    (takip, tekrar eden iş). Nedenini ve ne olunca arşivleneceğini tek cümleyle yaz.
+  - **Sohbeti sil:** sohbet boş ya da hatalı bir denemeyse; silmenin geri dönüşü yoktur.
+  Yalnız sürekli giriş kapısı olan sohbette (Kule gibi) bölüm açılmaz.
 - Bölüm içi: kısa cümle (çoğu 20 kelimenin altında), etken çatı, bir cümlede bir fikir,
   her madde tek fikir. Aynı şey için hep aynı terim.
 - Devir (handoff) yanıtı kod bloğuyla bitmek zorunda: orada 📌 Özet devam promptunun üstünde

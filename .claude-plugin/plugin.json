@@ -1,7 +1,7 @@
 {
   "name": "net-yanit",
   "displayName": "Net Yanıt (Türkçe)",
-  "version": "2.2.1",
+  "version": "2.3.0",
   "description": "Türkçe için net ve eksiksiz yanıt sistemi: sonuç önce, sabit emojili bölüm arşivi, sonda 📌 Özet. /detay ve /kisa komutları, uzun içerik için HTML.",
   "author": {
     "name": "sabnmali",
